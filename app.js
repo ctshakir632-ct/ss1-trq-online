@@ -4,7 +4,7 @@
 // നിങ്ങളുടെ Google Apps Script Web App URL താഴെ പേസ്റ്റ് ചെയ്യുക:
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8yVXlQXWXs_m6U1r0Er0yvZWGaG16olXrv2Q8TXvFh2gTmgzCsW63-eL4c0ZDrYXhxg/exec";
 
-const EXAM_DURATION_MINUTES = 25;
+const EXAM_DURATION_MINUTES = 30;
 const MAX_SECTION_A = 10; // out of 13 (0.5 mark each = 5 marks)
 const MAX_SECTION_B = 15; // out of 20 (1 mark each = 15 marks)
 const SHOW_SECTION_A = 13;
