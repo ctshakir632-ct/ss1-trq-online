@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination Portal | Islamic History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 1. SERENE ADMISSION NUMBER GATE -->
+  <section id="gate-screen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="card-accent-bar"></div>
+      <div class="brand-emblem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+      </div>
+      <span class="pill-badge">Authorized Student Portal</span>
+      <h1>Online Examination</h1>
+      <p class="auth-subtitle">Islamic History • Umayyad Dynasty MCQ Assessment</p>
+
+      <form id="gate-form" class="gate-form">
+        <div class="input-group">
+          <label for="adm-input">Admission Number</label>
+          <div class="input-icon-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="adm-input" autocomplete="off" required placeholder="Enter your Admission No (e.g., 1021)">
+          </div>
+        </div>
+
+        <div id="gate-error" class="inline-error hidden"></div>
+
+        <button type="submit" id="verify-btn" class="btn btn-primary btn-full btn-lg">
+          <span>Verify & Enter Portal</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Secured access for registered class students only</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CALM STUDENT LOBBY & GUIDELINES -->
+  <section id="lobby-screen" class="auth-wrapper hidden">
+    <div class="lobby-card">
+      <div class="card-accent-bar"></div>
+      <div class="lobby-header">
+        <div class="lobby-student-block">
+          <span class="verified-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Admission Verified
+          </span>
+          <h2 id="lobby-student-name">Student Name</h2>
+          <p class="lobby-adm-text">Admission No: <strong id="lobby-adm-no"></strong></p>
+        </div>
+        <button type="button" id="change-adm-btn" class="btn-ghost">Switch Student</button>
+      </div>
+
+      <div class="exam-meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Total Marks</span>
+          <span class="meta-value">20 Marks</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">To Answer</span>
+          <span class="meta-value">25 / 33 Qs</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Duration</span>
+          <span class="meta-value">25 Mins</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Attempts</span>
+          <span class="meta-value">1 Per Student</span>
+        </div>
+      </div>
+
+      <div class="instructions-panel">
+        <h3>Before You Begin</h3>
+        <ul>
+          <li><strong>Section A (0.5 Mark each):</strong> Answer any <strong>10 of 13</strong> questions (Max 5 Marks).</li>
+          <li><strong>Section B (1 Mark each):</strong> Answer any <strong>15 of 20</strong> questions (Max 15 Marks).</li>
+          <li>Questions and options are presented in clear <strong>Malayalam</strong> for easy reading.</li>
+          <li class="amber-rule"><strong>Focus Mode Active:</strong> Switching tabs, minimizing the browser, or closing and reopening this window will automatically submit your paper.</li>
+          <li>Your answers will auto-submit when the countdown timer reaches <strong>00:00</strong>.</li>
+        </ul>
+      </div>
+
+      <form id="start-exam-form">
+        <div class="input-group">
+          <label for="student-email">Email Address for Score & Answer Key *</label>
+          <div class="input-icon-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input type="email" id="student-email" required placeholder="student@gmail.com (shared emails allowed)">
+          </div>
+        </div>
+
+        <button type="submit" id="start-btn" class="btn btn-primary btn-full btn-lg">
+          <span>Start Examination Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. EYE-COMFORT EXAM WORKSPACE -->
+  <section id="exam-screen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-student">
+          <div class="avatar-circle" id="student-initial">S</div>
+          <div>
+            <div class="topbar-name" id="display-name">Student</div>
+            <div class="topbar-adm">Adm No: <span id="display-adm"></span></div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="counter-pill">Sec A <strong><span id="count-a">0</span>/10</strong></div>
+          <div class="counter-pill">Sec B <strong><span id="count-b">0</span>/15</strong></div>
+          <div class="timer-pill" id="timer-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="timer">25:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main class="exam-container">
+      <div class="proctor-banner">
+        <span class="proctor-dot"></span>
+        <span><strong>Proctoring Active:</strong> Stay on this screen — switching tabs, minimizing, or leaving the window triggers immediate auto-submission.</span>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <span class="sec-kicker">Part I</span>
+            <h2>Section A</h2>
+            <p>Choose any <strong>10 questions</strong> from the 13 provided below</p>
+          </div>
+          <span class="mark-tag">0.5 Mark Each • Max 5 Marks</span>
+        </div>
+        <div id="section-a-container" class="questions-list"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <span class="sec-kicker">Part II</span>
+            <h2>Section B</h2>
+            <p>Choose any <strong>15 questions</strong> from the 20 provided below</p>
+          </div>
+          <span class="mark-tag">1 Mark Each • Max 15 Marks</span>
+        </div>
+        <div id="section-b-container" class="questions-list"></div>
+      </div>
+
+      <div class="submit-footer">
+        <button id="open-confirm-btn" class="btn btn-primary btn-lg submit-cta">
+          Review & Submit Examination
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- CUSTOM SUBMIT CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Submit Your Exam?</h3>
+      <p id="confirm-summary" class="modal-summary"></p>
+      <p class="modal-note">Once submitted, this Admission Number cannot re-attempt the exam.</p>
+      <div class="modal-actions">
+        <button id="cancel-submit-btn" class="btn btn-secondary">Continue Exam</button>
+        <button id="confirm-submit-btn" class="btn btn-primary">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RESULT & ANSWER KEY DASHBOARD -->
+  <section id="result-screen" class="result-wrapper hidden">
+    <div class="result-container">
+      <div class="result-hero">
+        <div class="card-accent-bar"></div>
+        <span class="pill-badge badge-success">Examination Completed</span>
+        <h1 id="result-student-name">Student Name</h1>
+        <p id="result-adm-info" class="result-adm"></p>
+
+        <div class="score-display">
+          <div class="score-circle">
+            <span id="final-score" class="score-number">0</span>
+            <span class="score-total">out of 20</span>
+          </div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="bd-label">Section A (0.5m)</span>
+            <strong id="bd-sec-a">0 / 5</strong>
+          </div>
+          <div class="breakdown-item">
+            <span class="bd-label">Section B (1m)</span>
+            <strong id="bd-sec-b">0 / 15</strong>
+          </div>
+          <div class="breakdown-item">
+            <span class="bd-label">Attempted</span>
+            <strong id="bd-attempted">0 / 25</strong>
+          </div>
+        </div>
+
+        <div id="submit-reason-text" class="status-tag"></div>
+        <p id="mail-status" class="mail-status">Sending score & answer key to Teacher and Student email...</p>
+
+        <div class="next-student-wrap">
+          <button type="button" id="next-student-btn" class="btn btn-outline">
+            ← Next Student Login
+          </button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h2>Complete Answer Key Review</h2>
+        <p>Compare your selected responses against the correct answers below.</p>
+      </div>
+
+      <div id="answer-review-container" class="review-list"></div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
